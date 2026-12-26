@@ -1,0 +1,99 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - Capacity Connect</title>
+
+    <link rel="stylesheet"
+          href="{% static 'core/css/dashboard.css' %}">
+</head>
+
+<body>
+
+    <header class="dashboard-nav">
+
+        <h2>Capacity Connect</h2>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+
+    </header>
+
+    <main class="dashboard-container">
+
+        <p class="tagline">YOUR LEARNING SPACE</p>
+
+        <h1>Welcome, {{ user.username }}!</h1>
+
+        <p class="user-role">
+            Your Role: {{ user.get_role_display }}
+        </p>
+
+        {% if user.role == "TRAINEE" %}
+
+            <section class="dashboard-card">
+                <h2>Trainee Dashboard</h2>
+                <p>Welcome to your learning dashboard.</p>
+
+                <ul>
+                    <li>Browse Courses</li>
+                    <li>My Enrolled Courses</li>
+                    <li>Study Materials</li>
+                    <li>Quiz Results</li>
+                    <li>Learning Progress</li>
+                </ul>
+            </section>
+
+        {% elif user.role == "TRAINER" %}
+
+            <section class="dashboard-card">
+                <h2>Trainer Dashboard</h2>
+                <p>Welcome to your teaching dashboard.</p>
+
+                <ul>
+                    <li>Manage Courses</li>
+                    <li>Upload Study Materials</li>
+                    <li>Create Quizzes</li>
+                    <li>View Student Performance</li>
+                </ul>
+            </section>
+
+        {% elif user.role == "ADMIN" %}
+
+            <section class="dashboard-card">
+                <h2>Admin Dashboard</h2>
+                <p>Welcome to the administration panel.</p>
+
+                <ul>
+                    <li>Manage Users</li>
+                    <li>Manage Trainers</li>
+                    <li>Manage Courses</li>
+                    <li>View Reports</li>
+                </ul>
+            </section>
+
+        {% else %}
+
+            <section class="dashboard-card">
+                <h2>Role Not Assigned</h2>
+                <p>Please contact the administrator.</p>
+            </section>
+
+        {% endif %}
+
+        <a href="{% url 'home' %}" class="home-link">
+            Back to Home
+        </a>
+
+    </main>
+
+</body>
+</html>

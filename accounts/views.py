@@ -43,7 +43,7 @@ def user_login(request):
 
             auth_login(request, user)
 
-            return redirect("home")
+            return redirect("dashboard")
 
     else:
         form = AuthenticationForm(request)
