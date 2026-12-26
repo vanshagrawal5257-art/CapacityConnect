@@ -1,17 +1,31 @@
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import (
+    render, redirect, get_object_or_404
+)
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
+from django.http import FileResponse, Http404
+import os
 
 from accounts.models import User
-from .models import Course, Enrollment
-from .forms import CourseForm
+from .models import Course, Enrollment, CourseMaterial
+from .forms import CourseForm, CourseMaterialForm
 
 
 def can_manage_courses(user):
     return (
         user.is_superuser
         or user.role in [User.Role.TRAINER, User.Role.ADMIN]
+    )
+
+
+def can_manage_course(user, course):
+    if user.is_superuser or user.role == User.Role.ADMIN:
+        return True
+
+    return (
+        user.role == User.Role.TRAINER
+        and course.trainer_id == user.id
     )
 
 
@@ -80,7 +94,7 @@ def course_create(request):
 def enroll_course(request, course_id):
 
     if request.user.role != User.Role.TRAINEE:
-        messages.error(request, "Only trainees can enroll in courses.")
+        messages.error(request, "Only trainees can enroll.")
         return redirect("course_list")
 
     course = get_object_or_404(
@@ -117,4 +131,124 @@ def my_courses(request):
         request,
         "courses/my_courses.html",
         {"enrollments": enrollments}
+    )
+
+
+# Study Material List
+
+@login_required(login_url="login")
+def course_material_list(request, course_id):
+
+    course = get_object_or_404(Course, pk=course_id)
+
+    allowed = can_manage_course(request.user, course)
+
+    if request.user.role == User.Role.TRAINEE:
+        allowed = (
+            course.is_published
+            and Enrollment.objects.filter(
+                trainee=request.user,
+                course=course
+            ).exists()
+        )
+
+    if not allowed:
+        messages.error(request, "You do not have access to these materials.")
+        return redirect("course_list")
+
+    materials = course.materials.order_by("-uploaded_at")
+
+    return render(
+        request,
+        "courses/material_list.html",
+        {
+            "course": course,
+            "materials": materials,
+            "can_upload": can_manage_course(request.user, course),
+        }
+    )
+
+
+# Upload Study Material
+
+@login_required(login_url="login")
+def course_material_upload(request, course_id):
+
+    course = get_object_or_404(Course, pk=course_id)
+
+    if not can_manage_course(request.user, course):
+        messages.error(request, "You cannot upload materials here.")
+        return redirect("course_list")
+
+    if request.method == "POST":
+        form = CourseMaterialForm(
+            request.POST,
+            request.FILES
+        )
+
+        if form.is_valid():
+            material = form.save(commit=False)
+            material.course = course
+            material.uploaded_by = request.user
+            material.save()
+
+            messages.success(
+                request,
+                "Study material uploaded successfully!"
+            )
+
+            return redirect(
+                "course_material_list",
+                course_id=course.id
+            )
+
+    else:
+        form = CourseMaterialForm()
+
+    return render(
+        request,
+        "courses/material_form.html",
+        {
+            "form": form,
+            "course": course,
+        }
+    )
+
+
+# Secure Material Download
+
+@login_required(login_url="login")
+def course_material_download(request, material_id):
+
+    material = get_object_or_404(
+        CourseMaterial,
+        pk=material_id
+    )
+
+    course = material.course
+
+    allowed = can_manage_course(request.user, course)
+
+    if request.user.role == User.Role.TRAINEE:
+        allowed = (
+            course.is_published
+            and Enrollment.objects.filter(
+                trainee=request.user,
+                course=course
+            ).exists()
+        )
+
+    if not allowed:
+        messages.error(request, "You cannot download this material.")
+        return redirect("course_list")
+
+    try:
+        file_handle = material.file.open("rb")
+    except (FileNotFoundError, OSError):
+        raise Http404("Material file not found.")
+
+    return FileResponse(
+        file_handle,
+        as_attachment=True,
+        filename=os.path.basename(material.file.name)
     )

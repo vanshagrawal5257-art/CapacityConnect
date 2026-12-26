@@ -141,3 +141,16 @@ body {
     color: #15803d;
     font-weight: 600;
 }
+.form-card {
+    width: 100%;
+    max-width: 650px;
+    margin: 30px auto;
+}
+
+.form-card button {
+    margin-top: 15px;
+}
+
+.material-list {
+    margin-top: 25px;
+}

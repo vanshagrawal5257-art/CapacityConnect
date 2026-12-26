@@ -1,0 +1,69 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Materials</title>
+
+    <link rel="stylesheet"
+          href="{% static 'courses/css/courses.css' %}">
+</head>
+<body>
+
+<header class="topbar">
+    <h2>Capacity Connect</h2>
+    <a href="{% url 'course_list' %}">Back to Courses</a>
+</header>
+
+<main class="container">
+
+    <h1>{{ course.title }}</h1>
+    <p>Study Materials</p>
+
+    {% for message in messages %}
+        <p class="message">{{ message }}</p>
+    {% endfor %}
+
+    {% if can_upload %}
+        <a href="{% url 'course_material_upload' course.id %}"
+           class="button">
+            Upload Study Material
+        </a>
+    {% endif %}
+
+    <section class="course-grid">
+
+        {% for material in materials %}
+
+            <article class="course-card">
+
+                <h2>{{ material.title }}</h2>
+
+                <p>Uploaded by: {{ material.uploaded_by.username }}</p>
+
+                <p>
+                    Uploaded:
+                    {{ material.uploaded_at|date:"d M Y" }}
+                </p>
+
+                <a href="{% url 'course_material_download' material.id %}"
+                   class="button">
+                    Download PDF
+                </a>
+
+            </article>
+
+        {% empty %}
+
+            <p>No study materials uploaded yet.</p>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+</body>
+</html>

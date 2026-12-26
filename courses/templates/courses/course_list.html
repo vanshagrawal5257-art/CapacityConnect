@@ -34,6 +34,32 @@
         {% for course in courses %}
 
             <article class="course-card">
+                {% if user.is_superuser or user.role == "ADMIN" %}
+
+    <a href="{% url 'course_material_list' course.id %}"
+       class="button">
+        Study Materials
+    </a>
+
+{% elif user.role == "TRAINER" %}
+
+    {% if course.trainer_id == user.id %}
+        <a href="{% url 'course_material_list' course.id %}"
+           class="button">
+            Study Materials
+        </a>
+    {% endif %}
+
+{% elif user.role == "TRAINEE" %}
+
+    {% if course.id in enrolled_course_ids %}
+        <a href="{% url 'course_material_list' course.id %}"
+           class="button">
+            Study Materials
+        </a>
+    {% endif %}
+
+{% endif %}
 
                 <h2>{{ course.title }}</h2>
 

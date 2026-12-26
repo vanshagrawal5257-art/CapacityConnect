@@ -1,0 +1,51 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Upload Material</title>
+
+    <link rel="stylesheet"
+          href="{% static 'courses/css/courses.css' %}">
+</head>
+
+<body>
+
+<header class="topbar">
+    <h2>Capacity Connect</h2>
+    <a href="{% url 'course_material_list' course.id %}">
+        Back to Materials
+    </a>
+</header>
+
+<main class="container">
+
+    <section class="form-card">
+
+        <h1>Upload Study Material</h1>
+
+        <p>Course: {{ course.title }}</p>
+
+        <p>Only PDF files up to 10 MB are allowed.</p>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="button">
+                Upload PDF
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+</body>
+</html>
