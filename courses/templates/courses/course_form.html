@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Course - Capacity Connect</title>
+
+    <link rel="stylesheet" href="{% static 'courses/css/courses.css' %}">
+</head>
+
+<body>
+
+<header class="topbar">
+    <h2>Capacity Connect</h2>
+    <a href="{% url 'course_list' %}">Back to Courses</a>
+</header>
+
+<main class="container">
+
+    <section class="form-card">
+
+        <h1>Create New Course</h1>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="button">
+                Save Course
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+</body>
+</html>

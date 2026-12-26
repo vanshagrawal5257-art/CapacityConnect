@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses - Capacity Connect</title>
+    <link rel="stylesheet" href="{% static 'courses/css/courses.css' %}">
+</head>
+<body>
+
+<header class="topbar">
+    <h2>Capacity Connect</h2>
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+</header>
+
+<main class="container">
+
+    <h1>Available Courses</h1>
+    <p>Explore learning opportunities.</p>
+
+    {% for message in messages %}
+        <p class="message">{{ message }}</p>
+    {% endfor %}
+
+    {% if can_create %}
+        <a class="button" href="{% url 'course_create' %}">
+            Create New Course
+        </a>
+    {% endif %}
+
+    <section class="course-grid">
+
+        {% for course in courses %}
+
+            <article class="course-card">
+
+                <h2>{{ course.title }}</h2>
+
+                <p>{{ course.description }}</p>
+
+                <p>
+                    Trainer:
+                    {{ course.trainer.username }}
+                </p>
+
+                <p>
+                    Duration:
+                    {{ course.duration_hours }} Hours
+                </p>
+
+                {% if user.is_superuser or user.role != "TRAINEE" %}
+                    <p>
+                        Status:
+                        {% if course.is_published %}
+                            Published
+                        {% else %}
+                            Draft
+                        {% endif %}
+                    </p>
+                {% endif %}
+
+            </article>
+
+        {% empty %}
+
+            <p>No courses available yet.</p>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+</body>
+</html>
