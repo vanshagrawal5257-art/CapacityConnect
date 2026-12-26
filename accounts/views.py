@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect
-from django.contrib.auth import login as auth_login
+from django.contrib.auth import login as auth_login, logout as auth_logout
+from django.views.decorators.http import require_POST
 from django.contrib.auth.forms import AuthenticationForm
 
 from .forms import TraineeSignUpForm
@@ -52,3 +53,8 @@ def user_login(request):
         "accounts/login.html",
         {"form": form}
     )
+
+@require_POST
+def user_logout(request):
+    auth_logout(request)
+    return redirect("home")

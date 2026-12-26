@@ -16,9 +16,34 @@
 <body>
 
     <header class="navbar">
-        <h2>Capacity Connect</h2>
+
+    <h2>Capacity Connect</h2>
+
+    <nav class="nav-actions">
+
         <a href="#about">About Us</a>
-    </header>
+
+        {% if user.is_authenticated %}
+
+            <span>Hi, {{ user.username }}</span>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-button">
+                    Logout
+                </button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'signup' %}">Sign Up</a>
+
+        {% endif %}
+
+    </nav>
+
+</header>
 
     <main>
         <section class="hero">
