@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sign Up - Capacity Connect</title>
+
+    <link rel="stylesheet"
+          href="{% static 'accounts/css/signup.css' %}">
+</head>
+
+<body>
+
+    <main class="signup-page">
+
+        <section class="signup-card">
+
+            <h1>Create Your Account</h1>
+
+            <p class="subtitle">
+                Join Capacity Connect and start learning.
+            </p>
+
+            {% if success %}
+                <p class="success-message">
+                    {{ success }}
+                </p>
+            {% endif %}
+
+            <form method="POST" class="signup-form">
+
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit">
+                    Create Account
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
