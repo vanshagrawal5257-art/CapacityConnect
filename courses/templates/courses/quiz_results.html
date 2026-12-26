@@ -1,0 +1,78 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz Results - Capacity Connect</title>
+
+    <link rel="stylesheet"
+          href="{% static 'courses/css/courses.css' %}">
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <h2>Capacity Connect</h2>
+
+    <a href="{% url 'dashboard' %}">
+        Dashboard
+    </a>
+
+</header>
+
+<main class="container">
+
+    <h1>Quiz Results & Performance</h1>
+
+    <p>Track quiz performance and learning progress.</p>
+
+    <section class="course-grid">
+
+        {% for attempt in attempts %}
+
+            <article class="course-card">
+
+                <h2>{{ attempt.quiz.title }}</h2>
+
+                <p>
+                    Course: {{ attempt.quiz.course.title }}
+                </p>
+
+                <p>
+                    Student: {{ attempt.trainee.username }}
+                </p>
+
+                <h2>
+                    {{ attempt.score }} / {{ attempt.total_points }}
+                </h2>
+
+                <p>
+                    Percentage: {{ attempt.percentage }}%
+                </p>
+
+                <p>
+                    Submitted:
+                    {{ attempt.submitted_at|date:"d M Y, h:i A" }}
+                </p>
+
+            </article>
+
+        {% empty %}
+
+            <p>No Quiz Results Available Yet.</p>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+</body>
+</html>
