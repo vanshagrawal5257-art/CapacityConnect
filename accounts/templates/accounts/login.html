@@ -1,0 +1,56 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Capacity Connect</title>
+
+    <link rel="stylesheet"
+          href="{% static 'accounts/css/signup.css' %}">
+</head>
+
+<body>
+
+    <main class="signup-page">
+
+        <section class="signup-card">
+
+            <h1>Welcome Back!</h1>
+
+            <p class="subtitle">
+                Login to continue your learning journey.
+            </p>
+
+            <form method="POST" class="signup-form">
+
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="subtitle">
+                Don't have an account?
+
+                <a href="{% url 'signup' %}">
+                    Create Account
+                </a>
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
