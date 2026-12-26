@@ -128,3 +128,16 @@ body {
         padding: 20px 17px;
     }
 }
+.course-card form {
+    margin-top: 18px;
+}
+
+.course-card .button {
+    margin-top: 0;
+}
+
+.message {
+    margin-top: 15px;
+    color: #15803d;
+    font-weight: 600;
+}

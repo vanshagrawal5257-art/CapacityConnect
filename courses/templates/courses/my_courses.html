@@ -1,0 +1,63 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Learning - Capacity Connect</title>
+
+    <link rel="stylesheet"
+          href="{% static 'courses/css/courses.css' %}">
+</head>
+
+<body>
+
+<header class="topbar">
+    <h2>Capacity Connect</h2>
+    <a href="{% url 'course_list' %}">Browse Courses</a>
+</header>
+
+<main class="container">
+
+    <h1>My Enrolled Courses</h1>
+
+    <section class="course-grid">
+
+        {% for enrollment in enrollments %}
+
+            <article class="course-card">
+
+                <h2>{{ enrollment.course.title }}</h2>
+
+                <p>{{ enrollment.course.description }}</p>
+
+                <p>
+                    Trainer: {{ enrollment.course.trainer.username }}
+                </p>
+
+                <p>
+                    Enrolled On: {{ enrollment.enrolled_at|date:"d M Y" }}
+                </p>
+
+                <p class="message">Enrollment Active</p>
+
+            </article>
+
+        {% empty %}
+
+            <p>You have not enrolled in any courses yet.</p>
+
+            <a href="{% url 'course_list' %}" class="button">
+                Explore Courses
+            </a>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+</body>
+</html>
