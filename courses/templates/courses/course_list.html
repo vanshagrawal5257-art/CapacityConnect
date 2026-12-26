@@ -1,12 +1,18 @@
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Courses - Capacity Connect</title>
-    <link rel="stylesheet" href="{% static 'courses/css/courses.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'courses/css/courses.css' %}">
 </head>
+
 <body>
 
 <header class="topbar">
@@ -34,70 +40,21 @@
         {% for course in courses %}
 
             <article class="course-card">
-                {% if user.is_superuser or user.role == "ADMIN" %}
-
-    <a href="{% url 'course_material_list' course.id %}"
-       class="button">
-        Study Materials
-    </a>
-
-{% elif user.role == "TRAINER" %}
-
-    {% if course.trainer_id == user.id %}
-        <a href="{% url 'course_material_list' course.id %}"
-           class="button">
-            Study Materials
-        </a>
-    {% endif %}
-
-{% elif user.role == "TRAINEE" %}
-
-    {% if course.id in enrolled_course_ids %}
-        <a href="{% url 'course_material_list' course.id %}"
-           class="button">
-            Study Materials
-        </a>
-    {% endif %}
-
-{% endif %}
 
                 <h2>{{ course.title }}</h2>
 
                 <p>{{ course.description }}</p>
 
                 <p>
-                    Trainer:
-                    {{ course.trainer.username }}
+                    Trainer: {{ course.trainer.username }}
                 </p>
 
                 <p>
-                    Duration:
-                    {{ course.duration_hours }} Hours
+                    Duration: {{ course.duration_hours }} Hours
                 </p>
-                {% if user.role == "TRAINEE" %}
 
-    {% if course.id in enrolled_course_ids %}
+                {% if user.is_superuser or user.role == "ADMIN" %}
 
-        <p class="message">Already Enrolled</p>
-
-    {% else %}
-
-        <form method="POST"
-              action="{% url 'enroll_course' course.id %}">
-
-            {% csrf_token %}
-
-            <button type="submit" class="button">
-                Enroll Now
-            </button>
-
-        </form>
-
-    {% endif %}
-
-{% endif %}
-
-                {% if user.is_superuser or user.role != "TRAINEE" %}
                     <p>
                         Status:
                         {% if course.is_published %}
@@ -106,6 +63,75 @@
                             Draft
                         {% endif %}
                     </p>
+
+                    <a href="{% url 'course_material_list' course.id %}"
+                       class="button">
+                        Study Materials
+                    </a>
+
+                    <a href="{% url 'quiz_list' course.id %}"
+                       class="button">
+                        View Quizzes
+                    </a>
+
+                {% elif user.role == "TRAINER" %}
+
+                    {% if course.trainer_id == user.id %}
+
+                        <p>
+                            Status:
+                            {% if course.is_published %}
+                                Published
+                            {% else %}
+                                Draft
+                            {% endif %}
+                        </p>
+
+                        <a href="{% url 'course_material_list' course.id %}"
+                           class="button">
+                            Study Materials
+                        </a>
+
+                        <a href="{% url 'quiz_list' course.id %}"
+                           class="button">
+                            View Quizzes
+                        </a>
+
+                    {% endif %}
+
+                {% elif user.role == "TRAINEE" %}
+
+                    {% if course.id in enrolled_course_ids %}
+
+                        <p class="message">
+                            Already Enrolled
+                        </p>
+
+                        <a href="{% url 'course_material_list' course.id %}"
+                           class="button">
+                            Study Materials
+                        </a>
+
+                        <a href="{% url 'quiz_list' course.id %}"
+                           class="button">
+                            View Quizzes
+                        </a>
+
+                    {% else %}
+
+                        <form method="POST"
+                              action="{% url 'enroll_course' course.id %}">
+
+                            {% csrf_token %}
+
+                            <button type="submit" class="button">
+                                Enroll Now
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
                 {% endif %}
 
             </article>

@@ -8,9 +8,17 @@ from django.http import FileResponse, Http404
 import os
 
 from accounts.models import User
-from .models import Course, Enrollment, CourseMaterial
-from .forms import CourseForm, CourseMaterialForm
 
+from django.db import transaction
+
+from .models import Course, Enrollment, CourseMaterial, Quiz
+
+from .forms import (
+    CourseForm,
+    CourseMaterialForm,
+    QuizForm,
+    QuestionFormSet
+)
 
 def can_manage_courses(user):
     return (
@@ -251,4 +259,91 @@ def course_material_download(request, material_id):
         file_handle,
         as_attachment=True,
         filename=os.path.basename(material.file.name)
+    )
+
+@login_required(login_url="login")
+def quiz_list(request, course_id):
+
+    course = get_object_or_404(Course, pk=course_id)
+
+    allowed = can_manage_course(request.user, course)
+
+    if request.user.role == User.Role.TRAINEE:
+        allowed = (
+            course.is_published
+            and Enrollment.objects.filter(
+                trainee=request.user,
+                course=course
+            ).exists()
+        )
+
+    if not allowed:
+        messages.error(request, "You cannot access these quizzes.")
+        return redirect("course_list")
+
+    quizzes = course.quizzes.all()
+
+    if request.user.role == User.Role.TRAINEE:
+        quizzes = quizzes.filter(is_published=True)
+
+    return render(
+        request,
+        "courses/quiz_list.html",
+        {
+            "course": course,
+            "quizzes": quizzes,
+            "can_create": can_manage_course(request.user, course)
+        }
+    )
+
+
+@login_required(login_url="login")
+def quiz_create(request, course_id):
+
+    course = get_object_or_404(Course, pk=course_id)
+
+    if not can_manage_course(request.user, course):
+        messages.error(request, "You cannot create quizzes for this course.")
+        return redirect("course_list")
+
+    quiz = Quiz(course=course)
+
+    if request.method == "POST":
+
+        quiz_form = QuizForm(request.POST)
+        question_formset = QuestionFormSet(
+            request.POST,
+            instance=quiz
+        )
+
+        if quiz_form.is_valid() and question_formset.is_valid():
+
+            with transaction.atomic():
+
+                quiz = quiz_form.save(commit=False)
+                quiz.course = course
+                quiz.save()
+
+                question_formset.instance = quiz
+                question_formset.save()
+
+            messages.success(request, "Quiz created successfully!")
+
+            return redirect(
+                "quiz_list",
+                course_id=course.id
+            )
+
+    else:
+        quiz_form = QuizForm()
+        question_formset = QuestionFormSet(instance=quiz)
+
+    return render(
+        request,
+        "courses/quiz_form.html",
+        {
+            "course": course,
+            "form": quiz_form,
+            "question_formset": question_formset
+        }
     )

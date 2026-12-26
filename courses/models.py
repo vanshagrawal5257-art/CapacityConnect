@@ -5,9 +5,7 @@ from django.core.exceptions import ValidationError
 
 
 class Course(models.Model):
-
     title = models.CharField(max_length=200)
-
     description = models.TextField()
 
     trainer = models.ForeignKey(
@@ -17,9 +15,7 @@ class Course(models.Model):
     )
 
     duration_hours = models.PositiveIntegerField(default=1)
-
     is_published = models.BooleanField(default=True)
-
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
@@ -27,7 +23,6 @@ class Course(models.Model):
 
 
 class Enrollment(models.Model):
-
     trainee = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -55,14 +50,15 @@ class Enrollment(models.Model):
 
 
 def validate_file_size(value):
-    max_size = 10 * 1024 * 1024  # 10 MB
+    max_size = 10 * 1024 * 1024
 
     if value.size > max_size:
-        raise ValidationError("PDF size must be 10 MB or less.")
+        raise ValidationError(
+            "PDF size must be 10 MB or less."
+        )
 
 
 class CourseMaterial(models.Model):
-
     title = models.CharField(max_length=200)
 
     course = models.ForeignKey(
@@ -80,7 +76,9 @@ class CourseMaterial(models.Model):
     file = models.FileField(
         upload_to="course_materials/",
         validators=[
-            FileExtensionValidator(allowed_extensions=["pdf"]),
+            FileExtensionValidator(
+                allowed_extensions=["pdf"]
+            ),
             validate_file_size
         ]
     )
@@ -89,3 +87,77 @@ class CourseMaterial(models.Model):
 
     def __str__(self):
         return f"{self.title} - {self.course.title}"
+
+
+class Quiz(models.Model):
+    course = models.ForeignKey(
+        Course,
+        on_delete=models.CASCADE,
+        related_name="quizzes"
+    )
+
+    title = models.CharField(max_length=200)
+    description = models.TextField(blank=True)
+    duration_minutes = models.PositiveIntegerField(default=30)
+    is_published = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title
+
+
+class Question(models.Model):
+    OPTION_CHOICES = [
+        ("A", "Option A"),
+        ("B", "Option B"),
+        ("C", "Option C"),
+        ("D", "Option D"),
+    ]
+
+    quiz = models.ForeignKey(
+        Quiz,
+        on_delete=models.CASCADE,
+        related_name="questions"
+    )
+
+    question_text = models.TextField()
+    option_a = models.CharField(max_length=255)
+    option_b = models.CharField(max_length=255)
+    option_c = models.CharField(max_length=255)
+    option_d = models.CharField(max_length=255)
+
+    correct_option = models.CharField(
+        max_length=1,
+        choices=OPTION_CHOICES
+    )
+
+    points = models.PositiveIntegerField(default=1)
+    order = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return self.question_text[:70]
+
+
+class QuizAttempt(models.Model):
+    trainee = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="quiz_attempts"
+    )
+
+    quiz = models.ForeignKey(
+        Quiz,
+        on_delete=models.CASCADE,
+        related_name="attempts"
+    )
+
+    answers = models.JSONField(default=dict)
+    score = models.PositiveIntegerField(default=0)
+    total_points = models.PositiveIntegerField(default=0)
+    submitted_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.trainee.username} - {self.quiz.title}"

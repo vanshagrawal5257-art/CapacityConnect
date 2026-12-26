@@ -1,7 +1,8 @@
 from django.urls import path
-from . import views
+from . import views, quiz_attempt_views
 
 urlpatterns = [
+
     path("", views.course_list, name="course_list"),
 
     path("create/", views.course_create, name="course_create"),
@@ -25,4 +26,20 @@ urlpatterns = [
     path("materials/<int:material_id>/download/",
          views.course_material_download,
          name="course_material_download"),
+
+    path("<int:course_id>/quizzes/",
+         views.quiz_list,
+         name="quiz_list"),
+
+    path("<int:course_id>/quizzes/create/",
+         views.quiz_create,
+         name="quiz_create"),
+
+    path("quiz/<int:quiz_id>/attempt/",
+         quiz_attempt_views.quiz_attempt,
+         name="quiz_attempt"),
+
+    path("attempt/<int:attempt_id>/result/",
+         quiz_attempt_views.quiz_result,
+         name="quiz_result"),
 ]

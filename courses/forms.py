@@ -1,5 +1,12 @@
 from django import forms
-from .models import Course, CourseMaterial
+from django.forms import inlineformset_factory
+
+from .models import (
+    Course,
+    CourseMaterial,
+    Quiz,
+    Question
+)
 
 
 class CourseForm(forms.ModelForm):
@@ -40,3 +47,63 @@ class CourseMaterialForm(forms.ModelForm):
                 "placeholder": "Enter material title"
             }),
         }
+
+
+class QuizForm(forms.ModelForm):
+
+    class Meta:
+        model = Quiz
+
+        fields = [
+            "title",
+            "description",
+            "duration_minutes",
+            "is_published",
+        ]
+
+        widgets = {
+            "title": forms.TextInput(attrs={
+                "placeholder": "Enter quiz title"
+            }),
+            "description": forms.Textarea(attrs={
+                "rows": 3
+            }),
+            "duration_minutes": forms.NumberInput(attrs={
+                "min": 1
+            }),
+        }
+
+
+class QuestionForm(forms.ModelForm):
+
+    class Meta:
+        model = Question
+
+        fields = [
+            "question_text",
+            "option_a",
+            "option_b",
+            "option_c",
+            "option_d",
+            "correct_option",
+            "points",
+            "order",
+        ]
+
+        widgets = {
+            "question_text": forms.Textarea(attrs={
+                "rows": 3,
+                "placeholder": "Enter your question"
+            }),
+        }
+
+
+QuestionFormSet = inlineformset_factory(
+    Quiz,
+    Question,
+    form=QuestionForm,
+    extra=5,
+    min_num=1,
+    validate_min=True,
+    can_delete=True
+)

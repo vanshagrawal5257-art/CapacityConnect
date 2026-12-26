@@ -1,0 +1,92 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Course Quizzes</title>
+
+    <link rel="stylesheet"
+          href="{% static 'courses/css/courses.css' %}">
+</head>
+
+<body>
+
+<header class="topbar">
+    <h2>Capacity Connect</h2>
+    <a href="{% url 'course_list' %}">Back to Courses</a>
+</header>
+
+<main class="container">
+
+    <h1>{{ course.title }} — Quizzes</h1>
+
+    {% for message in messages %}
+        <p class="message">{{ message }}</p>
+    {% endfor %}
+
+    {% if can_create %}
+
+        <a href="{% url 'quiz_create' course.id %}"
+           class="button">
+            Create New Quiz
+        </a>
+
+    {% endif %}
+
+    <section class="course-grid">
+
+        {% for quiz in quizzes %}
+
+            <article class="course-card">
+
+                <h2>{{ quiz.title }}</h2>
+
+                <p>{{ quiz.description }}</p>
+
+                <p>
+                    Duration: {{ quiz.duration_minutes }} Minutes
+                </p>
+
+                <p>
+                    Questions: {{ quiz.questions.count }}
+                </p>
+
+                {% if can_create %}
+
+                    <p>
+                        Status:
+                        {% if quiz.is_published %}
+                            Published
+                        {% else %}
+                            Draft
+                        {% endif %}
+                    </p>
+
+                {% elif user.role == "TRAINEE" %}
+
+                    <a href="{% url 'quiz_attempt' quiz.id %}"
+                       class="button">
+                        Attempt Quiz
+                    </a>
+
+                {% endif %}
+
+            </article>
+
+        {% empty %}
+
+            <p>No quizzes available yet.</p>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+</body>
+</html>

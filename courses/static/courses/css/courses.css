@@ -154,3 +154,66 @@ body {
 .material-list {
     margin-top: 25px;
 }
+.question-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+    min-width: 0;
+}
+
+.question-box legend {
+    font-weight: bold;
+    padding: 0 8px;
+}
+
+.question-box p {
+    margin-bottom: 14px;
+}
+
+.question-box input:not([type="checkbox"]),
+.question-box textarea,
+.question-box select {
+    width: 100%;
+    max-width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+@media (max-width: 600px) {
+    .question-box {
+        padding: 14px;
+    }
+}
+.quiz-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 15px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.quiz-option input[type="radio"] {
+    width: auto;
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.question-box h3 {
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 600px) {
+
+    .quiz-option {
+        font-size: 15px;
+    }
+
+    .question-box h3 {
+        font-size: 17px;
+    }
+
+}

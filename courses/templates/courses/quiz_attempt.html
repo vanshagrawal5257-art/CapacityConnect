@@ -1,0 +1,99 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ quiz.title }} - Quiz</title>
+
+    <link rel="stylesheet"
+          href="{% static 'courses/css/courses.css' %}">
+</head>
+
+<body>
+
+<header class="topbar">
+    <h2>Capacity Connect</h2>
+    <a href="{% url 'course_list' %}">Back to Courses</a>
+</header>
+
+<main class="container">
+
+    <section class="form-card">
+
+        <h1>{{ quiz.title }}</h1>
+
+        <p>{{ quiz.description }}</p>
+
+        <p>Duration: {{ quiz.duration_minutes }} Minutes</p>
+
+        {% if error %}
+            <p class="message">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {% for question in questions %}
+
+                <fieldset class="question-box">
+
+                    <legend>
+                        Question {{ forloop.counter }}
+                    </legend>
+
+                    <h3>{{ question.question_text }}</h3>
+
+                    <label class="quiz-option">
+                        <input type="radio"
+                               name="question_{{ question.id }}"
+                               value="A"
+                               required>
+                        {{ question.option_a }}
+                    </label>
+
+                    <label class="quiz-option">
+                        <input type="radio"
+                               name="question_{{ question.id }}"
+                               value="B"
+                               required>
+                        {{ question.option_b }}
+                    </label>
+
+                    <label class="quiz-option">
+                        <input type="radio"
+                               name="question_{{ question.id }}"
+                               value="C"
+                               required>
+                        {{ question.option_c }}
+                    </label>
+
+                    <label class="quiz-option">
+                        <input type="radio"
+                               name="question_{{ question.id }}"
+                               value="D"
+                               required>
+                        {{ question.option_d }}
+                    </label>
+
+                </fieldset>
+
+            {% endfor %}
+
+            <button type="submit" class="button">
+                Submit Quiz
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+</body>
+</html>

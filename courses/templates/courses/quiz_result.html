@@ -1,0 +1,54 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz Result - Capacity Connect</title>
+
+    <link rel="stylesheet"
+          href="{% static 'courses/css/courses.css' %}">
+</head>
+
+<body>
+
+<header class="topbar">
+    <h2>Capacity Connect</h2>
+    <a href="{% url 'course_list' %}">Courses</a>
+</header>
+
+<main class="container">
+
+    <section class="form-card">
+
+        <h1>Quiz Submitted Successfully!</h1>
+
+        <h2>{{ attempt.quiz.title }}</h2>
+
+        <p>
+            Student: {{ attempt.trainee.username }}
+        </p>
+
+        <h1>{{ attempt.score }} / {{ attempt.total_points }}</h1>
+
+        <h2>{{ percentage }}%</h2>
+
+        <p>
+            Submitted:
+            {{ attempt.submitted_at|date:"d M Y, h:i A" }}
+        </p>
+
+        <a href="{% url 'course_list' %}" class="button">
+            Back to Courses
+        </a>
+
+    </section>
+
+</main>
+
+</body>
+</html>
