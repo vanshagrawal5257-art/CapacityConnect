@@ -12,4 +12,6 @@ urlpatterns = [
     path("competencies/", include("competencies.urls")),
 
     path("", include("core.urls")),
+
+    path("competencies/", include("competencies.urls")),
 ]

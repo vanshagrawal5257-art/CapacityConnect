@@ -182,6 +182,7 @@ class QuizAttempt(models.Model):
     )
 
     score = models.PositiveIntegerField(default=0)
+
     total_points = models.PositiveIntegerField(default=0)
 
     submitted_at = models.DateTimeField(auto_now_add=True)

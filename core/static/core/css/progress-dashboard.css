@@ -119,16 +119,33 @@ body {
     font-weight: bold;
 }
 
-.progress-track {
-    height: 9px;
-    background: #e2e8f0;
-    border-radius: 20px;
-    overflow: hidden;
-    margin: 15px 0 8px;
+.skill-link-card {
+    margin-top: 25px;
 }
 
-.progress-fill {
-    height: 100%;
+.skill-progress {
+    display: block;
+    width: 100%;
+    height: 10px;
+    margin: 15px 0 8px;
+    appearance: none;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e2e8f0;
+}
+
+.skill-progress::-webkit-progress-bar {
+    background: #e2e8f0;
+    border-radius: 20px;
+}
+
+.skill-progress::-webkit-progress-value {
+    background: #2563eb;
+    border-radius: 20px;
+}
+
+.skill-progress::-moz-progress-bar {
     background: #2563eb;
     border-radius: 20px;
 }

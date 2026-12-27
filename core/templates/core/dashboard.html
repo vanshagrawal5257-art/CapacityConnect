@@ -5,8 +5,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Dashboard - Capacity Connect</title>
 
@@ -40,12 +39,9 @@
 
         <h1>Welcome, {{ user.username }}!</h1>
 
-        <p>
-            Account Type: {{ user.get_role_display }}
-        </p>
+        <p>Account Type: {{ user.get_role_display }}</p>
 
     </section>
-
 
     {% if user.is_superuser or user.role == "ADMIN" %}
 
@@ -74,7 +70,6 @@
             </div>
 
         </div>
-
 
     {% elif user.role == "TRAINER" %}
 
@@ -109,15 +104,9 @@
 
                     <h3>{{ row.course.title }}</h3>
 
-                    <p>
-                        Enrolled Students:
-                        {{ row.enrollment_count }}
-                    </p>
+                    <p>Enrolled Students: {{ row.enrollment_count }}</p>
 
-                    <p>
-                        Total Quizzes:
-                        {{ row.quiz_count }}
-                    </p>
+                    <p>Total Quizzes: {{ row.quiz_count }}</p>
 
                     <a href="{% url 'quiz_list' row.course.id %}">
                         Manage Quizzes
@@ -132,7 +121,6 @@
             {% endfor %}
 
         </div>
-
 
     {% else %}
 
@@ -157,6 +145,21 @@
 
         </div>
 
+        <section class="data-card skill-link-card">
+
+            <h3>Competency & Skill Assessment</h3>
+
+            <p>
+                Check your performance in Python Programming,
+                Problem Solving and other skills.
+            </p>
+
+            <a href="{% url 'my_skill_progress' %}">
+                View My Skill Progress
+            </a>
+
+        </section>
+
         <h2>My Enrolled Courses</h2>
 
         <div class="card-grid">
@@ -175,15 +178,13 @@
                     <p>
                         Quizzes Completed:
                         {{ enrollment.completed_quizzes }}
-                        /
-                        {{ enrollment.total_quizzes }}
+                        / {{ enrollment.total_quizzes }}
                     </p>
 
-                    <progress class="progress-track"
-                              value="{{ enrollment.progress }}"
-                              max="100"
-                              aria-label="Quiz progress">
-                        {{ enrollment.progress }}%
+                    <progress
+                        class="skill-progress"
+                        value="{{ enrollment.progress }}"
+                        max="100">
                     </progress>
 
                     <p>{{ enrollment.progress }}% Quiz Progress</p>
@@ -208,7 +209,6 @@
 
     {% endif %}
 
-
     <h2>Recent Quiz Activity</h2>
 
     <div class="card-grid">
@@ -219,18 +219,14 @@
 
                 <h3>{{ attempt.quiz.title }}</h3>
 
+                <p>Student: {{ attempt.trainee.username }}</p>
+
                 <p>
-                    Student: {{ attempt.trainee.username }}
+                    Score: {{ attempt.score }}/{{ attempt.total_points }}
                 </p>
 
                 <p>
-                    Score:
-                    {{ attempt.score }}/{{ attempt.total_points }}
-                </p>
-
-                <p>
-                    Date:
-                    {{ attempt.submitted_at|date:"d M Y" }}
+                    Date: {{ attempt.submitted_at|date:"d M Y" }}
                 </p>
 
             </article>

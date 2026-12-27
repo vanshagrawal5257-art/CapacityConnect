@@ -29,11 +29,9 @@ def my_skill_progress(request):
         "quiz__course"
     ).order_by("-submitted_at")
 
-    # Latest attempt for each quiz
     latest_attempts = {}
 
     for attempt in attempts:
-
         if attempt.quiz_id not in latest_attempts:
             latest_attempts[attempt.quiz_id] = attempt
 
@@ -63,13 +61,9 @@ def my_skill_progress(request):
 
                     if result.get("competency_id") == mapping.competency_id:
 
-                        earned_points += result.get(
-                            "points_earned", 0
-                        )
+                        earned_points += result.get("points_earned", 0)
 
-                        possible_points += result.get(
-                            "points_possible", 0
-                        )
+                        possible_points += result.get("points_possible", 0)
 
                         answered_questions += 1
 
@@ -94,18 +88,18 @@ def my_skill_progress(request):
                 "possible_points": possible_points,
                 "answered_questions": answered_questions,
                 "assessed": assessed,
-                "percentage": percentage,
+                "percentage": percentage
             })
 
         course_progress.append({
             "course": course,
-            "skills": skills,
+            "skills": skills
         })
 
     return render(
         request,
         "competencies/skill_progress.html",
         {
-            "course_progress": course_progress,
+            "course_progress": course_progress
         }
     )

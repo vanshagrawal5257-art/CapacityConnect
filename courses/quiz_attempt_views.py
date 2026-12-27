@@ -28,7 +28,7 @@ def quiz_attempt(request, quiz_id):
 
     if not enrolled:
         return HttpResponseForbidden(
-            "You must enroll in this course to attempt its quiz."
+            "You must enroll in this course."
         )
 
     questions = list(quiz.questions.all())
@@ -58,14 +58,13 @@ def quiz_attempt(request, quiz_id):
                 answers[str(question.id)] = selected
 
         if missing_answers:
-
             return render(
                 request,
                 "courses/quiz_attempt.html",
                 {
                     "quiz": quiz,
                     "questions": questions,
-                    "error": "Please answer every question.",
+                    "error": "Please answer every question."
                 }
             )
 
@@ -115,7 +114,7 @@ def quiz_attempt(request, quiz_id):
         "courses/quiz_attempt.html",
         {
             "quiz": quiz,
-            "questions": questions,
+            "questions": questions
         }
     )
 
@@ -162,6 +161,6 @@ def quiz_result(request, attempt_id):
         "courses/quiz_result.html",
         {
             "attempt": attempt,
-            "percentage": percentage,
+            "percentage": percentage
         }
     )
