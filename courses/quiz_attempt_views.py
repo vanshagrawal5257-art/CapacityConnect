@@ -69,20 +69,38 @@ def quiz_attempt(request, quiz_id):
                 }
             )
 
-        score = sum(
-            question.points
-            for question in questions
-            if answers[str(question.id)] == question.correct_option
-        )
+        score = 0
+        total_points = 0
+        question_results = {}
 
-        total_points = sum(
-            question.points for question in questions
-        )
+        for question in questions:
+
+            selected = answers[str(question.id)]
+
+            is_correct = (
+                selected == question.correct_option
+            )
+
+            earned_points = (
+                question.points if is_correct else 0
+            )
+
+            score += earned_points
+            total_points += question.points
+
+            question_results[str(question.id)] = {
+                "competency_id": question.competency_id,
+                "selected_option": selected,
+                "is_correct": is_correct,
+                "points_possible": question.points,
+                "points_earned": earned_points,
+            }
 
         attempt = QuizAttempt.objects.create(
             trainee=request.user,
             quiz=quiz,
             answers=answers,
+            question_results=question_results,
             score=score,
             total_points=total_points
         )
@@ -127,10 +145,15 @@ def quiz_result(request, attempt_id):
     )
 
     if not (is_owner or is_admin or is_trainer):
-        return HttpResponseForbidden("You cannot view this result.")
+        return HttpResponseForbidden(
+            "You cannot view this result."
+        )
 
     percentage = (
-        round(attempt.score / attempt.total_points * 100, 2)
+        round(
+            attempt.score / attempt.total_points * 100,
+            2
+        )
         if attempt.total_points else 0
     )
 

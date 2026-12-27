@@ -109,51 +109,6 @@ body {
     color: #15803d;
 }
 
-@media (max-width: 600px) {
-
-    .topbar {
-        padding: 16px 5%;
-    }
-
-    .container {
-        margin: 25px auto;
-    }
-
-    .course-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .course-card,
-    .form-card {
-        padding: 20px 17px;
-    }
-}
-.course-card form {
-    margin-top: 18px;
-}
-
-.course-card .button {
-    margin-top: 0;
-}
-
-.message {
-    margin-top: 15px;
-    color: #15803d;
-    font-weight: 600;
-}
-.form-card {
-    width: 100%;
-    max-width: 650px;
-    margin: 30px auto;
-}
-
-.form-card button {
-    margin-top: 15px;
-}
-
-.material-list {
-    margin-top: 25px;
-}
 .question-box {
     border: 1px solid #cbd5e1;
     border-radius: 10px;
@@ -181,11 +136,6 @@ body {
     border-radius: 7px;
 }
 
-@media (max-width: 600px) {
-    .question-box {
-        padding: 14px;
-    }
-}
 .quiz-option {
     display: flex;
     align-items: flex-start;
@@ -206,7 +156,74 @@ body {
     margin-bottom: 15px;
 }
 
+/* Competency Mapping */
+
+.competency-section {
+    background: #eff6ff;
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 22px;
+}
+
+.competency-section h3 {
+    margin-bottom: 14px;
+    font-size: 17px;
+}
+
+.competency-section ul {
+    padding-left: 20px;
+}
+
+.competency-section li {
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+.competency-section li span {
+    display: block;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.required-tag {
+    color: #15803d !important;
+    font-weight: bold;
+}
+
+.optional-tag {
+    color: #64748b !important;
+}
+
+.course-card form {
+    margin-top: 18px;
+}
+
+.course-card .button {
+    margin-top: 12px;
+}
+
 @media (max-width: 600px) {
+
+    .topbar {
+        padding: 16px 5%;
+    }
+
+    .container {
+        margin: 25px auto;
+    }
+
+    .course-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .course-card,
+    .form-card {
+        padding: 20px 17px;
+    }
+
+    .question-box {
+        padding: 14px;
+    }
 
     .quiz-option {
         font-size: 15px;
@@ -215,5 +232,4 @@ body {
     .question-box h3 {
         font-size: 17px;
     }
-
 }

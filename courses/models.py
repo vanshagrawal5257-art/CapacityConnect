@@ -53,9 +53,7 @@ def validate_file_size(value):
     max_size = 10 * 1024 * 1024
 
     if value.size > max_size:
-        raise ValidationError(
-            "PDF size must be 10 MB or less."
-        )
+        raise ValidationError("PDF size must be 10 MB or less.")
 
 
 class CourseMaterial(models.Model):
@@ -76,9 +74,7 @@ class CourseMaterial(models.Model):
     file = models.FileField(
         upload_to="course_materials/",
         validators=[
-            FileExtensionValidator(
-                allowed_extensions=["pdf"]
-            ),
+            FileExtensionValidator(allowed_extensions=["pdf"]),
             validate_file_size
         ]
     )
@@ -107,6 +103,7 @@ class Quiz(models.Model):
 
 
 class Question(models.Model):
+
     OPTION_CHOICES = [
         ("A", "Option A"),
         ("B", "Option B"),
@@ -121,6 +118,15 @@ class Question(models.Model):
     )
 
     question_text = models.TextField()
+
+    competency = models.ForeignKey(
+        "competencies.Competency",
+        on_delete=models.PROTECT,
+        related_name="quiz_questions",
+        null=True,
+        blank=True
+    )
+
     option_a = models.CharField(max_length=255)
     option_b = models.CharField(max_length=255)
     option_c = models.CharField(max_length=255)
@@ -137,11 +143,25 @@ class Question(models.Model):
     class Meta:
         ordering = ["order", "id"]
 
+    def clean(self):
+        super().clean()
+
+        if self.competency_id and self.quiz and self.quiz.course_id:
+            mapped = self.quiz.course.competency_mappings.filter(
+                competency_id=self.competency_id
+            ).exists()
+
+            if not mapped:
+                raise ValidationError({
+                    "competency": "This competency is not mapped to this course."
+                })
+
     def __str__(self):
         return self.question_text[:70]
 
 
 class QuizAttempt(models.Model):
+
     trainee = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -155,8 +175,15 @@ class QuizAttempt(models.Model):
     )
 
     answers = models.JSONField(default=dict)
+
+    question_results = models.JSONField(
+        default=dict,
+        blank=True
+    )
+
     score = models.PositiveIntegerField(default=0)
     total_points = models.PositiveIntegerField(default=0)
+
     submitted_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

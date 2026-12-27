@@ -2,7 +2,6 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -53,6 +52,38 @@
                     Duration: {{ course.duration_hours }} Hours
                 </p>
 
+                <div class="competency-section">
+
+                    <h3>Course Competencies</h3>
+
+                    <ul>
+                        {% for mapping in course.competency_mappings.all %}
+
+                            <li>
+                                <strong>
+                                    {{ mapping.competency.name }}
+                                </strong>
+
+                                <span>
+                                    Level: {{ mapping.get_target_level_display }}
+                                </span>
+
+                                {% if mapping.is_required %}
+                                    <span class="required-tag">Required</span>
+                                {% else %}
+                                    <span class="optional-tag">Optional</span>
+                                {% endif %}
+                            </li>
+
+                        {% empty %}
+
+                            <li>No competencies mapped yet.</li>
+
+                        {% endfor %}
+                    </ul>
+
+                </div>
+
                 {% if user.is_superuser or user.role == "ADMIN" %}
 
                     <p>
@@ -78,15 +109,6 @@
 
                     {% if course.trainer_id == user.id %}
 
-                        <p>
-                            Status:
-                            {% if course.is_published %}
-                                Published
-                            {% else %}
-                                Draft
-                            {% endif %}
-                        </p>
-
                         <a href="{% url 'course_material_list' course.id %}"
                            class="button">
                             Study Materials
@@ -103,9 +125,7 @@
 
                     {% if course.id in enrolled_course_ids %}
 
-                        <p class="message">
-                            Already Enrolled
-                        </p>
+                        <p class="message">Already Enrolled</p>
 
                         <a href="{% url 'course_material_list' course.id %}"
                            class="button">
