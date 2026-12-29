@@ -1,5 +1,8 @@
 from django.urls import path
-from . import views, quiz_attempt_views, quiz_results_views
+from . import views
+from . import quiz_attempt_views
+from . import quiz_results_views
+from . import trainer_analytics_views
 
 urlpatterns = [
 
@@ -44,4 +47,12 @@ urlpatterns = [
     path("quiz-results/",
          quiz_results_views.quiz_results,
          name="quiz_results"),
+
+    path("quiz-results/",
+         quiz_results_views.quiz_results,
+         name="quiz_results"),
+
+    path("trainer-analytics/",
+         trainer_analytics_views.trainer_analytics,
+         name="trainer_analytics"),
 ]

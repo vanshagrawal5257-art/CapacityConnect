@@ -1,0 +1,150 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Trainer Analytics - Capacity Connect</title>
+
+    <link rel="stylesheet"
+          href="{% static 'courses/css/trainer-analytics.css' %}">
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <h2>Capacity Connect</h2>
+
+    <nav>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'course_list' %}">Courses</a>
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+
+        <p class="tagline">PERFORMANCE ANALYTICS</p>
+
+        <h1>Trainer Analytics</h1>
+
+        <p>
+            Monitor course activity and student performance.
+        </p>
+
+    </section>
+
+    <section class="stats-grid">
+
+        <article class="stat-card">
+            <h3>Total Courses</h3>
+            <h2>{{ total_courses }}</h2>
+        </article>
+
+        <article class="stat-card">
+            <h3>Enrolled Students</h3>
+            <h2>{{ total_students }}</h2>
+        </article>
+
+        <article class="stat-card">
+            <h3>Quiz Attempts</h3>
+            <h2>{{ total_attempts }}</h2>
+        </article>
+
+        <article class="stat-card">
+            <h3>Average Performance</h3>
+            <h2>{{ overall_average }}%</h2>
+        </article>
+
+    </section>
+
+    <h2 class="section-title">Course Performance</h2>
+
+    {% for item in course_stats %}
+
+        <section class="analytics-card">
+
+            <h2>{{ item.course.title }}</h2>
+
+            <div class="course-stats">
+
+                <p>Students: {{ item.student_count }}</p>
+
+                <p>Enrollments: {{ item.enrollment_count }}</p>
+
+                <p>Quizzes: {{ item.quiz_count }}</p>
+
+                <p>Attempts: {{ item.attempt_count }}</p>
+
+                <p>Average Score: {{ item.average_score }}%</p>
+
+            </div>
+
+            <h3>Quiz Performance</h3>
+
+            {% for quiz in item.quiz_stats %}
+
+                <div class="quiz-row">
+
+                    <h4>{{ quiz.quiz.title }}</h4>
+
+                    <p>
+                        Students Attempted:
+                        {{ quiz.attempt_count }}
+                    </p>
+
+                    <p>
+                        Average Score:
+                        {{ quiz.average_score }}%
+                    </p>
+
+                </div>
+
+            {% empty %}
+
+                <p>No quizzes created yet.</p>
+
+            {% endfor %}
+
+            <h3>Recent Student Results</h3>
+
+            {% for attempt in item.recent_attempts %}
+
+                <div class="result-row">
+
+                    <span>{{ attempt.trainee.username }}</span>
+
+                    <span>{{ attempt.quiz.title }}</span>
+
+                    <strong>{{ attempt.percentage }}%</strong>
+
+                </div>
+
+            {% empty %}
+
+                <p>No student attempts yet.</p>
+
+            {% endfor %}
+
+        </section>
+
+    {% empty %}
+
+        <p>No courses available.</p>
+
+    {% endfor %}
+
+</main>
+
+</body>
+</html>
