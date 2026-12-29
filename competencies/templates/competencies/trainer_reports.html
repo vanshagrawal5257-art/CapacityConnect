@@ -1,0 +1,182 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Competency Reports - Capacity Connect</title>
+
+    <link rel="stylesheet"
+          href="{% static 'competencies/css/trainer-reports.css' %}">
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <h2>Capacity Connect</h2>
+
+    <nav>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'course_list' %}">Courses</a>
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+
+        <p class="tagline">SKILL PERFORMANCE ANALYTICS</p>
+
+        <h1>Competency Reports</h1>
+
+        <p>
+            Analyze student performance across different competencies.
+        </p>
+
+    </section>
+
+    <section class="stats-grid">
+
+        <article class="stat-card">
+            <h3>Total Courses</h3>
+            <h2>{{ total_courses }}</h2>
+        </article>
+
+        <article class="stat-card">
+            <h3>Enrolled Students</h3>
+            <h2>{{ total_students }}</h2>
+        </article>
+
+        <article class="stat-card">
+            <h3>Total Quiz Attempts</h3>
+            <h2>{{ total_attempts }}</h2>
+        </article>
+
+    </section>
+
+    <h2 class="section-title">
+        Course-wise Competency Performance
+    </h2>
+
+    {% for item in course_reports %}
+
+        <section class="report-card">
+
+            <h2>{{ item.course.title }}</h2>
+
+            <p>
+                Enrolled Students:
+                {{ item.enrollment_count }}
+            </p>
+
+            <h3>Skills Performance</h3>
+
+            {% for skill in item.skills %}
+
+                <div class="skill-card">
+
+                    <h3>{{ skill.name }}</h3>
+
+                    <p class="category">
+                        Category: {{ skill.category }}
+                    </p>
+
+                    <p>
+                        Target Level:
+                        {{ skill.target_level }}
+                    </p>
+
+                    {% if skill.is_required %}
+
+                        <span class="required-tag">
+                            Required Skill
+                        </span>
+
+                    {% else %}
+
+                        <span class="optional-tag">
+                            Optional Skill
+                        </span>
+
+                    {% endif %}
+
+                    {% if skill.assessed %}
+
+                        <div class="score-info">
+
+                            <span>Quiz-based Performance</span>
+
+                            <strong>{{ skill.percentage }}%</strong>
+
+                        </div>
+
+                        <progress
+                            class="performance-bar"
+                            value="{{ skill.percentage }}"
+                            max="100">
+                        </progress>
+
+                        <p>
+                            Total Score:
+                            {{ skill.earned_points }}
+                            /
+                            {{ skill.possible_points }}
+                        </p>
+
+                        <p>
+                            Students Assessed:
+                            {{ skill.students_assessed }}
+                        </p>
+
+                        <p>
+                            Quiz Attempts:
+                            {{ skill.attempt_count }}
+                        </p>
+
+                        <p>
+                            Questions Assessed:
+                            {{ skill.question_count }}
+                        </p>
+
+                    {% else %}
+
+                        <p class="not-assessed">
+                            Not Assessed Yet
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            {% empty %}
+
+                <p>No competencies mapped to this course.</p>
+
+            {% endfor %}
+
+        </section>
+
+    {% empty %}
+
+        <p>No courses available.</p>
+
+    {% endfor %}
+
+    <p class="note">
+        Performance percentages represent quiz scores,
+        not certified skill mastery.
+    </p>
+
+</main>
+
+</body>
+</html>
