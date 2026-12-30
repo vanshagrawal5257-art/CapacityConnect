@@ -1,0 +1,127 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Course Certificate - Capacity Connect</title>
+
+    <link rel="stylesheet"
+          href="{% static 'certificates/css/certificates.css' %}">
+
+</head>
+
+<body>
+
+<header class="topbar no-print">
+
+    <h2>Capacity Connect</h2>
+
+    <a href="{% url 'my_certificates' %}">
+        My Certificates
+    </a>
+
+</header>
+
+<main class="certificate-container">
+
+    <section class="certificate">
+
+        <div class="certificate-border">
+
+            <p class="certificate-brand">
+                CAPACITY CONNECT
+            </p>
+
+            <h1>Certificate of Completion</h1>
+
+            <p class="certificate-subtitle">
+                This certificate is proudly presented to
+            </p>
+
+            <h2 class="student-name">
+                {{ certificate.trainee.get_full_name|default:certificate.trainee.username }}
+            </h2>
+
+            <p class="certificate-subtitle">
+                For successfully completing the course
+            </p>
+
+            <h2 class="course-name">
+                {{ certificate.course.title }}
+            </h2>
+
+            <p>
+                With an overall assessment score of
+            </p>
+
+            <h2 class="certificate-score">
+                {{ certificate.average_score }}%
+            </h2>
+
+            <p>
+                Having passed {{ certificate.quizzes_completed }}
+                out of {{ certificate.total_quizzes }} published quizzes.
+            </p>
+
+            <div class="certificate-footer">
+
+                <div>
+                    <strong>
+                        {{ certificate.issued_at|date:"d M Y" }}
+                    </strong>
+
+                    <p>Issue Date</p>
+                </div>
+
+                <div>
+                    <strong>
+                        {{ certificate.course.trainer.username }}
+                    </strong>
+
+                    <p>Course Trainer</p>
+                </div>
+
+            </div>
+
+            <div class="certificate-id">
+
+                Certificate ID:
+
+                {{ certificate.certificate_id }}
+
+            </div>
+
+            <p class="verification-link">
+                Verify:
+                <a href="{% url 'verify_certificate' certificate.certificate_id %}">
+                    Verify Certificate
+                </a>
+            </p>
+
+        </div>
+
+    </section>
+
+    <div class="certificate-actions no-print">
+
+        <button onclick="window.print()" class="button">
+            Print / Save as PDF
+        </button>
+
+        <a href="{% url 'my_certificates' %}" class="button secondary">
+            Back to Certificates
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>

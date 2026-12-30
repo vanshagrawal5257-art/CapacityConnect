@@ -1,0 +1,80 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Verify Certificate - Capacity Connect</title>
+
+    <link rel="stylesheet"
+          href="{% static 'certificates/css/certificates.css' %}">
+
+</head>
+
+<body>
+
+<main class="container">
+
+    <section class="verification-card">
+
+        <h1>Certificate Verification</h1>
+
+        {% if valid %}
+
+            <h2 class="passed">
+                Valid Certificate
+            </h2>
+
+            <p>
+                Student:
+                {{ certificate.trainee.get_full_name|default:certificate.trainee.username }}
+            </p>
+
+            <p>
+                Course:
+                {{ certificate.course.title }}
+            </p>
+
+            <p>
+                Score:
+                {{ certificate.average_score }}%
+            </p>
+
+            <p>
+                Issued On:
+                {{ certificate.issued_at|date:"d M Y" }}
+            </p>
+
+            <p>
+                Certificate ID:
+                {{ certificate.certificate_id }}
+            </p>
+
+        {% else %}
+
+            <h2 class="pending">
+                Invalid Certificate
+            </h2>
+
+            <p>
+                No certificate was found with this ID.
+            </p>
+
+        {% endif %}
+
+        <a href="{% url 'home' %}" class="button">
+            Back to Home
+        </a>
+
+    </section>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,173 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Certificates - Capacity Connect</title>
+
+    <link rel="stylesheet"
+          href="{% static 'certificates/css/certificates.css' %}">
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <h2>Capacity Connect</h2>
+
+    <a href="{% url 'dashboard' %}">
+        Dashboard
+    </a>
+
+</header>
+
+<main class="container">
+
+    <h1>My Certificates</h1>
+
+    <p>
+        Complete your course assessments to become eligible
+        for course certificates.
+    </p>
+
+    {% for message in messages %}
+
+        <p class="message">
+            {{ message }}
+        </p>
+
+    {% endfor %}
+
+    <section class="course-grid">
+
+        {% for row in course_rows %}
+
+            <article class="course-card">
+
+                <h2>{{ row.course.title }}</h2>
+
+                <p>
+                    Trainer:
+                    {{ row.course.trainer.username }}
+                </p>
+
+                <h3>Course Completion</h3>
+
+                <p>
+                    Quizzes Passed:
+                    {{ row.completion.quizzes_completed }}
+                    /
+                    {{ row.completion.total_quizzes }}
+                </p>
+
+                <p>
+                    Overall Quiz Score:
+                    {{ row.completion.average_score }}%
+                </p>
+
+                <progress class="progress-track"
+                          value="{{ row.completion.quizzes_completed }}"
+                          max="{{ row.completion.total_quizzes|default:1 }}"
+                          aria-label="Course quiz completion">
+                    {{ row.completion.quizzes_completed }} / {{ row.completion.total_quizzes }}
+                </progress>
+
+                <h3>Quiz Requirements</h3>
+
+                {% for item in row.completion.quizzes %}
+
+                    <div class="quiz-status">
+
+                        <strong>{{ item.quiz.title }}</strong>
+
+                        <p>
+                            Score:
+                            {{ item.score }}/{{ item.total_points }}
+                        </p>
+
+                        {% if item.passed %}
+
+                            <span class="passed">
+                                Passed
+                            </span>
+
+                        {% else %}
+
+                            <span class="pending">
+                                Not Passed
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                {% empty %}
+
+                    <p>No Published Quizzes available.</p>
+
+                {% endfor %}
+
+                <div class="certificate-action">
+
+                    {% if row.certificate %}
+
+                        <span class="passed">
+                            Certificate Issued
+                        </span>
+
+                        <a class="button"
+                           href="{% url 'certificate_detail' row.certificate.certificate_id %}">
+                            View Certificate
+                        </a>
+
+                    {% elif row.completion.eligible %}
+
+                        <form method="POST"
+                              action="{% url 'issue_certificate' row.course.id %}">
+
+                            {% csrf_token %}
+
+                            <button type="submit" class="button">
+                                Generate Certificate
+                            </button>
+
+                        </form>
+
+                    {% else %}
+
+                        <p class="pending">
+                            {{ row.completion.reason }}
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <p>
+                You have not enrolled in any courses yet.
+            </p>
+
+            <a href="{% url 'course_list' %}" class="button">
+                Explore Courses
+            </a>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+</body>
+</html>

@@ -164,4 +164,4 @@ def trainer_competency_reports(request):
             "total_students": total_students,
             "total_attempts": len(all_attempts)
         }
-    )
+    ) 
