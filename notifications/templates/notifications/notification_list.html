@@ -1,0 +1,136 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Notifications - Capacity Connect</title>
+
+    <link rel="stylesheet"
+          href="{% static 'notifications/css/notifications.css' %}">
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <h2>Capacity Connect</h2>
+
+    <nav>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'course_list' %}">Courses</a>
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <section class="page-heading">
+
+        <h1>My Notifications</h1>
+
+        <p>
+            You have {{ unread_count }} unread notifications.
+        </p>
+
+    </section>
+
+    {% for message in messages %}
+
+        <p class="success-message">
+            {{ message }}
+        </p>
+
+    {% endfor %}
+
+    {% if unread_count > 0 %}
+
+        <form method="POST"
+              action="{% url 'mark_all_read' %}">
+
+            {% csrf_token %}
+
+            <button type="submit" class="button">
+                Mark All as Read
+            </button>
+
+        </form>
+
+    {% endif %}
+
+    <section class="notification-list">
+
+        {% for notification in notifications %}
+
+            <article class="notification-card
+                {% if not notification.is_read %}
+                    unread
+                {% endif %}">
+
+                <div class="notification-heading">
+
+                    <h3>{{ notification.title }}</h3>
+
+                    {% if not notification.is_read %}
+
+                        <span class="unread-badge">
+                            New
+                        </span>
+
+                    {% else %}
+
+                        <span class="read-badge">
+                            Read
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+                <p>{{ notification.message }}</p>
+
+                <p class="notification-type">
+                    {{ notification.get_notification_type_display }}
+                </p>
+
+                <p class="notification-date">
+                    {{ notification.created_at|date:"d M Y, h:i A" }}
+                </p>
+
+                <a href="{% url 'open_notification' notification.id %}"
+                   class="notification-link">
+
+                    Open Notification
+
+                </a>
+
+            </article>
+
+        {% empty %}
+
+            <div class="empty-state">
+
+                <h2>No Notifications Yet</h2>
+
+                <p>
+                    New course, quiz and certificate updates
+                    will appear here.
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+</body>
+</html>

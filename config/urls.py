@@ -14,6 +14,8 @@ urlpatterns = [
 
     path("certificates/", include("certificates.urls")),
 
+    path("notifications/", include("notifications.urls")),
+
     path("", include("core.urls")),
 
 ]
