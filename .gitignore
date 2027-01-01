@@ -227,3 +227,35 @@ __pycache__/
 *.py[cod]
 db.sqlite3
 .env
+
+# Virtual Environments
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Uploaded Media
+media/
+
+# Collected Static Files
+staticfiles/
+
+# Environment Secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+
+/media/
